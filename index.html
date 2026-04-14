@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eGov Foundation | Digital Transformation</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #51B8C1;
+            --accent-blue: #3385ff;
+            --accent-orange: #ff5800;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-900: #0f172a;
+            --white: #ffffff;
+        }
+
+        /* Base Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "DM Sans", sans-serif;
+            color: var(--slate-900); 
+            background-color: var(--white);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layout Helpers */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+        @media (min-width: 1024px) { .container { padding: 0 5rem; } }
+
+        /* Navigation */
+        header { position: fixed; top: 0; width: 100%; z-index: 1000; }
+        .top-bar { 
+            background: var(--primary); 
+            color: white; 
+            padding: 0.25rem 1.5rem; 
+            display: flex; 
+            justify-content: flex-end; 
+            align-items: center; 
+            gap: 1.5rem; 
+            font-size: 10px; 
+            font-weight: 500; 
+            letter-spacing: 0.05em; 
+        }
+        .main-nav { 
+            background: white; 
+            padding: 1rem 1.5rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid var(--slate-100);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .logo-wrap { display: flex; align-items: center; gap: 0.5rem; }
+        .logo-box { 
+            width: 32px; height: 32px; background: var(--accent-orange); 
+            transform: rotate(45deg); display: flex; align-items: center; justify-content: center; 
+        }
+        .logo-dot { width: 8px; height: 8px; background: white; border-radius: 50%; transform: rotate(-45deg); }
+        .nav-links { display: none; gap: 2rem; font-size: 12px; font-weight: 700; color: var(--slate-700); }
+        @media (min-width: 1024px) { 
+            .nav-links { display: flex; } 
+            .top-bar, .main-nav { padding-left: 5rem; padding-right: 5rem; }
+        }
+
+        /* Hero Section */
+        .hero { padding: 10rem 0 6rem; overflow: hidden; min-height: 750px; display: flex; align-items: center; }
+        .hero-grid { display: grid; gap: 3rem; align-items: center; }
+        .hero h1 { font-size: 2rem; font-weight: 500; color: var(--primary); line-height: 1.1; margin-bottom: 2rem; }
+        .hero h1 strong { font-weight: 800; }
+        .hero p { color: var(--slate-500); max-width: 480px; font-size: 15px; margin-bottom: 2.5rem; }
+        .btn { 
+            display: inline-block; padding: 0.85rem 2.5rem; border-radius: 9999px; 
+            font-size: 13px; font-weight: 700; text-decoration: none; transition: 0.3s;
+            cursor: pointer; border: none;
+        }
+        .btn-primary { background: var(--secondary); color: white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .btn-outline { border: 1px solid var(--slate-200); color: var(--slate-600); background: transparent; }
+        @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1fr 1fr; } .hero h1 { font-size: 3.75rem; } }
+
+        /* Impact Section */
+        .impact { position: relative; height: 650px; display: flex; align-items: center; color: white; }
+        .impact-bg { 
+            position: absolute; inset: 0; z-index: -1;
+            background: url('https://t3.ftcdn.net/jpg/06/55/38/76/360_F_655387682_LgXpx72Tsb4ea9JYnrlgSvV3Nxd0p8bh.jpg') center/cover;
+            filter: brightness(0.4);
+        }
+        .impact h2 { font-size: clamp(4rem, 10vw, 8rem); font-weight: 500; margin-bottom: 1rem; opacity: 0.95; }
+        .impact-stats { display: flex; gap: 4rem; flex-wrap: wrap; margin-top: 5rem; }
+        .stat-item h3 { font-size: 2.5rem; font-weight: 700; }
+        .stat-item p { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--slate-200); font-weight: 700; }
+
+        /* Approaches Section */
+          .approaches {
+          position: relative;
+          z-index: 20;
+          margin-top: -6rem;
+          padding-bottom: 6rem;
+          }
+
+          /* MAIN CARD CONTAINER */
+          .approaches-card {
+          background: #ffffff;
+          border-radius: 2rem;
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+
+          padding: 4rem;
+
+          display: flex;
+          flex-direction: row;
+          align-items: stretch;
+          gap: 4rem;
+          }
+
+          /* LEFT SIDE CONTENT */
+          .approaches-card > div:first-child {
+          flex: 1;
+
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          }
+
+          /* HEADING TEXT */
+          .approaches-card p {
+          /* color: var(--slate-400); */
+          font-style: italic;
+          font-size: 14px;
+          margin-bottom: 0.5rem;
+          }
+
+          .approaches-card h3 {
+          font-size: 2.5rem;
+          font-weight: 700;
+          color: var(--primary);
+          line-height: 1.2;
+          margin-bottom: 3rem;
+          }
+
+          /* BUTTONS */
+          .approach-btn {
+          width: 100%;
+          text-align: left;
+
+          padding: 0.75rem 2rem;
+          border-radius: 9999px;
+
+          border: 1px solid var(--slate-200);
+          background: #ffffff;
+          color: var(--slate-500);
+
+          font-size: 13px;
+          font-weight: 700;
+
+          margin-bottom: 0.75rem;
+          cursor: pointer;
+
+          transition: all 0.3s ease;
+          }
+
+          .approach-btn:hover {
+          background: #f1f5f9;
+          }
+
+          .approach-btn.active {
+          background: #0EA5E9;
+          border-color: #0EA5E9;
+          color: #ffffff;
+
+          box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.3);
+          }
+
+          /* RIGHT SIDE GRID */
+          .stats-grid {
+          flex: 2;
+
+          display: flex;
+          gap: 2rem;
+          }
+
+          /* CARD DESIGN */
+          .color-card {
+          flex: 1;
+          min-width: 300px;
+
+          padding: 2.5rem;
+          border-radius: 2.5rem;
+
+          color: #ffffff;
+
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+
+          min-height: 420px;
+          }
+
+          /* CARD TEXT */
+          .color-card h4 {
+          font-size: 3.5rem;
+          font-weight: 700;
+          margin-bottom: 1rem;
+          }
+
+          .color-card p {
+          font-size: 11px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          line-height: 1.4;
+
+          max-width: 180px;
+          }
+
+          /* IMAGE */
+          .card-img {
+          width: 100%;
+          height: 180px;
+
+          object-fit: cover;
+          border-radius: 1rem;
+
+          margin-top: 2rem;
+
+          box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+          }
+
+          /* RESPONSIVE DESIGN */
+          @media (max-width: 1024px) {
+          .approaches-card {
+          flex-direction: column;
+          padding: 2rem;
+          }
+
+          .stats-grid {
+          flex-direction: column;
+          }
+          }
+
+
+        /* Sustaining Change */
+        .sustaining { padding: 6rem 0; text-align: center; }
+        .sustaining h2 { font-size: 2.25rem; font-weight: 500; color: var(--slate-400); margin-bottom: 2rem; }
+        .sustaining h2 span { color: var(--primary); font-weight: 800; border-bottom: 4px solid #bfdbfe; }
+        .sustaining p { max-width: 800px; margin: 0 auto 4rem; color: var(--slate-600); font-size: 15px; }
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .video-thumb { 
+            position: relative; border-radius: 1.5rem; overflow: hidden; aspect-ratio: 16/9; 
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); cursor: pointer;
+        }
+        .video-thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: 0.5s; }
+        .video-thumb:hover img { filter: grayscale(0); }
+        .play-btn { 
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        }
+        .play-icon { 
+            width: 48px; height: 48px; background: white; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; color: var(--primary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2); transition: 0.3s;
+        }
+        .video-thumb:hover .play-icon { transform: scale(1.1); }
+
+        /* DIGIT Platform */
+        .digit { 
+            background: linear-gradient(135deg, #002B5B 0%, #004C99 100%); 
+            padding: 6rem 0 0; color: white; overflow: hidden; position: relative;
+        }
+        .digit-grid { display: grid; gap: 4rem; align-items: center; }
+        .digit-logo { display: flex; flex-direction: column; margin-bottom: 2rem; }
+        .digit-logo span { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+        .digit h2 { font-size: 3rem; font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem; }
+        .digit h2 span { color: #93c5fd; }
+        .digit p { color: #bfdbfe; font-size: 15px; max-width: 450px; margin-bottom: 2.5rem; }
+        .digit-img { width: 100%; max-width: 500px; margin-top: auto; display: block; margin: 0 auto; transform: translateY(20px); }
+        @media (min-width: 1024px) { .digit-grid { grid-template-columns: 1fr 1fr; } .digit-img { margin-right: 0; } }
+
+        /* News Section */
+        .news { padding: 6rem 0; }
+        .news h2 { font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 2rem; }
+        .news h2 i { font-weight: 500; font-style: italic; color: #1e3a8a; }
+        .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 3rem; }
+        .filter-btn { 
+            padding: 0.6rem 2rem; border-radius: 9999px; border: 1px solid var(--slate-200); 
+            background: white; font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .filter-btn.active { background: var(--secondary); border-color: var(--secondary); color: white; }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .news-card { 
+            background: var(--slate-50); border-radius: 2.5rem; overflow: hidden; 
+            border: 1px solid var(--slate-100); transition: 0.3s;
+        }
+        .news-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .news-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+        .news-card-body { padding: 2rem; }
+        .news-card h3 { font-size: 15px; font-weight: 700; color: var(--primary); line-height: 1.3; margin-bottom: 1rem; }
+        .news-meta { font-size: 10px; color: var(--slate-400); font-weight: 600; display: flex; gap: 1rem; }
+
+        /* Footer */
+        .footer { background: #EBF5FF; padding: 6rem 0 0; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4rem; padding-bottom: 4rem; }
+        .footer h4 { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 2rem; }
+        .footer p, .footer li { font-size: 13px; color: var(--slate-600); margin-bottom: 1rem; list-style: none; }
+        .subscribe-wrap { position: relative; display: flex; margin-top: 1.5rem; }
+        .subscribe-wrap input { 
+            width: 100%; padding: 0.75rem 1.5rem; border-radius: 6px; border: 1px solid var(--slate-200); 
+            background: white; font-size: 12px; 
+        }
+        .subscribe-btn { 
+            position: absolute; right: 5px; top: 5px; bottom: 5px; 
+            background: var(--accent-orange); color: white; border: none; padding: 0 0.75rem; border-radius: 4px; cursor: pointer;
+        }
+        .footer-bottom { 
+            background: #0052A3; color: white; padding: 1.5rem 0; font-size: 11px;
+        }
+        .footer-bottom .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <span>Events</span>
+            <span>Contact Us</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+                <span style="width:16px; height:12px; background: #e11d48;"></span>
+                <span>ENG</span>
+                <i data-lucide="chevron-down" style="width:10px;"></i>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="logo-wrap">
+                <div class="logo-box"><div class="logo-dot"></div></div>
+                <div style="line-height:1;">
+                    <span style="font-size:20px; font-weight:900; color:var(--primary);">eGOV</span><br>
+                    <span style="font-size:7px; font-weight:700; color:var(--slate-400); letter-spacing:0.2em;">FOUNDATION</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <span>About Us <i data-lucide="chevron-down" style="width:14px; opacity:0.5; vertical-align: middle;"></i></span>
+                <span>Areas of work <i data-lucide="chevron-down" style="width:14px; opacity:0.5; vertical-align: middle;"></i></span>
+                <span>Products & Solutions <i data-lucide="chevron-down" style="width:14px; opacity:0.5; vertical-align: middle;"></i></span>
+                <span>Our Platform <i data-lucide="chevron-down" style="width:14px; opacity:0.5; vertical-align: middle;"></i></span>
+                <span>Resources <i data-lucide="chevron-down" style="width:14px; opacity:0.5; vertical-align: middle;"></i></span>
+            </div>
+            <div style="display:flex; align-items:center; gap:1.5rem;">
+                <i data-lucide="search" style="width:18px; color:var(--slate-400); cursor:pointer;"></i>
+                <i data-lucide="menu" style="width:24px; cursor:pointer;" class="lg-hidden"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <h1>20 years of digital<br>transformation in<br>public service delivery<br><strong>It's possible.</strong></h1>
+                    <p>Catalytic foundation building public goods, digital infrastructure and systems to enable government, civil society, reform and resilient systems in many cities.</p>
+                    <div style="display:flex; gap:1rem;">
+                        <a href="#" class="btn btn-primary">Get involved</a>
+                        <a href="#" class="btn btn-outline">Our impact</a>
+                    </div>
+                </div>
+                <div style="position:relative;">
+                    <img src="hero_img.png" alt="Hero Illustration" style="width:100%; height:auto;">
+                </div>
+            </div>
+        </section>
+
+        <section class="impact">
+            <div class="impact-bg"></div>
+            <div class="container" style="position:relative;">
+                <h2>1,000,000,100+</h2>
+                <p style="max-width:400px; opacity:0.9;">Citizens with access to services through eGov's DIGIT Platform (Since 2003)</p>
+                <div class="impact-stats">
+                    <div class="stat-item">
+                        <h3>1.1 Billion+</h3>
+                        <p>Public services delivered</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50+ partners</h3>
+                        <p>In technology, govt and NGOs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container approaches">
+            <div class="approaches-card">
+                <div style="flex:1;">
+                    <p style="color:var(--slate-400); font-style:italic; font-size:14px; margin-bottom:0.5rem;">Big problems need</p>
+                    <h3 style="font-size:2.5rem; font-weight:700; color:var(--primary); line-height:1.2; margin-bottom:3rem;">bold approaches</h3>
+                    <div style="max-width:300px;">
+                        <button class="approach-btn active">Public Health</button>
+                        <button class="approach-btn">Public Finance</button>
+                        <button class="approach-btn">Local Governance</button>
+                        <button class="approach-btn">Water & Sanitation</button>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="color-card" style="background:var(--secondary);">
+                        <h4>210+</h4>
+                        <p>Cities, 107 Mn lives and 10.4 Lakh Government staff in India</p>
+                        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=400" class="card-img" alt="Cities Stats">
+                    </div>
+                    <div class="color-card" style="background:var(--accent-blue);">
+                        <h4>2 Bn</h4>
+                        <p>Covid-19 vaccination certificates issued</p>
+                        <img src="https://images.unsplash.com/photo-1618961734760-466979ce35b0?w=400" class="card-img" alt="Health Stats">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sustaining container">
+            <h2>20 years of reimagining for citizens and<br><span>sustaining change</span></h2>
+            <p>Technology is a powerful catalyst for progress, but the true essence of change lies in sustainability. The work of the eGov Foundation is focused on empowering individuals and communities to take ownership of their needs.</p>
+            <div class="video-grid">
+                <div class="video-thumb">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600" alt="Video Journey">
+                    <div class="play-btn"><div class="play-icon"><i data-lucide="play" fill="currentColor"></i></div></div>
+                </div>
+                <div class="video-thumb">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="Video Ecosystem">
+                    <div class="play-btn"><div class="play-icon"><i data-lucide="play" fill="currentColor"></i></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="digit">
+            <div class="container digit-grid">
+                <div style="padding-bottom: 4rem;">
+                    <div class="digit-logo">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <div class="logo-box" style="width:14px; height:14px;"><div class="logo-dot" style="width:4px; height:4px;"></div></div>
+                            <span>DIGIT</span>
+                        </div>
+                        <span style="font-size:9px; color:#93c5fd; text-transform:uppercase; letter-spacing:0.2em; margin-left:22px;">by eGov Foundation</span>
+                    </div>
+                    <h2>Our open source<br><span>technology-for-good</span><br>platform</h2>
+                    <p>DIGIT (Digital Infrastructure for Governance, Inclusion and Transformation) is an open-source platform with reusable building blocks and shared data registries.</p>
+                    <a href="#" class="btn" style="background:white; color:var(--primary);">Explore the platform</a>
+                </div>
+                <div style="display:flex; align-items:flex-end;">
+                    <img src="cutout_img.png" class="digit-img" alt="Digital Platform Visualization">
+                </div>
+            </div>
+        </section>
+
+        <section class="news container">
+            <h2>Latest at <i>eGov</i></h2>
+            <div class="filter-tabs">
+                <button class="filter-btn active">What's New</button>
+                <button class="filter-btn">Articles</button>
+                <button class="filter-btn">Whitepapers</button>
+                <button class="filter-btn">Case Studies</button>
+                <button class="filter-btn">Newsletter</button>
+            </div>
+            <div class="news-grid">
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600" alt="News Image">
+                    <div class="news-card-body">
+                        <h3>State-led Urban Digital Transformation</h3>
+                        <div class="news-meta">
+                            <span>● Mathews P. Joseph</span>
+                            <span>● 13 Mar 2024</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600" alt="News Image">
+                    <div class="news-card-body">
+                        <h3>DOT - A DIGIT QUARTERLY NEWSLETTER</h3>
+                        <div class="news-meta">
+                            <span>● eGov Foundation</span>
+                            <span>● 23 Jan 2024</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600" alt="News Image">
+                    <div class="news-card-body">
+                        <h3>DOT 2025 | TOP STORIES OF PARTNERSHIPS</h3>
+                        <div class="news-meta">
+                            <span>● eGov Foundation</span>
+                            <span>● 20 Dec 2023</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div style="margin-top:3rem;">
+                <button class="btn btn-primary">See all</button>
+            </div>
+        </section>
+
+        <section style="padding: 6rem 0; border-top: 1px solid var(--slate-100);">
+            <div class="container">
+                <h2 style="font-size:14px; letter-spacing:0.2em; margin-bottom:4rem;">Our Supporters</h2>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:3rem; opacity:0.4; filter:grayscale(1);">
+                    <span style="font-size:24px; font-weight:900;">TATA TRUSTS</span>
+                    <span style="font-size:18px; font-weight:700;">BILL & MELINDA GATES</span>
+                    <span style="font-size:20px; font-weight:800; color:var(--accent-blue);">GLOBAL FUND</span>
+                    <div style="text-align:center;">
+                        <span style="font-size:10px; font-weight:800; display:block;">NANDAN NILEKANI</span>
+                        <span style="font-size:8px; display:block;">PHILANTHROPIES</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div style="grid-column: span 1.5;">
+                <div class="logo-wrap" style="margin-bottom:1.5rem;">
+                    <div class="logo-box" style="width:24px; height:24px;"><div class="logo-dot" style="width:4px; height:4px;"></div></div>
+                    <span style="font-size:18px; font-weight:900; color:var(--primary);">eGOV</span>
+                </div>
+                <p style="max-width:280px;">Catalysing digital transformation in public service delivery at speed & scale.</p>
+            </div>
+            <div>
+                <h4>Useful Links</h4>
+                <ul style="padding:0;">
+                    <li>Home</li>
+                    <li>Our Impact</li>
+                    <li>DIGIT Sandbox</li>
+                    <li>Our People</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Subscribe Now</h4>
+                <p>Receive regular updates of our monthly newsletter DOT in your inbox.</p>
+                <div class="subscribe-wrap">
+                    <input type="email" placeholder="Enter Your Email">
+                    <button class="subscribe-btn"><i data-lucide="arrow-right" style="width:16px;"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2024. eGov Foundation. All Rights Reserved.</p>
+                <div style="display:flex; gap:2rem;">
+                    <span>Privacy Policy</span>
+                    <span>Terms and Conditions</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
